@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AR Nexus Studios | Dots & Boxes: 2 Player & AI</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 80px 8% 60px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .section {
+      padding: 50px 8%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 36px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 8%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        display: none;
+      }
+      .hero {
+        padding-top: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">AR Nexus <span>Studios</span></div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#contact">Support</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Available on Google Play</div>
+    <h1>Dots & Boxes: 2 Player & AI</h1>
+    <p>Connect the dots, complete the boxes, and outsmart your opponent. Play classic strategy with smart AI or challenge your friends locally anytime.</p>
+    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.aistudio.dotsandboxes.game" target="_blank" rel="noopener">
+      Get it on Google Play
+    </a>
+  </section>
+
+  <section id="features" class="section">
+    <h2 class="section-title">Game Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Smart AI Opponent</h3>
+        <p>Test your strategy against responsive AI designed to challenge beginners and experienced players alike.</p>
+      </div>
+      <div class="card">
+        <h3>2 Player Local Mode</h3>
+        <p>Play face-to-face with friends and family on a single device with smooth turn-based gameplay.</p>
+      </div>
+      <div class="card">
+        <h3>Fair Toss to Start</h3>
+        <p>Start every match fairly with a quick coin toss to decide who makes the first move.</p>
+      </div>
+      <div class="card">
+        <h3>Clean & Modern UI</h3>
+        <p>Enjoy a sleek dark interface with smooth animations, multiple grid options, and distraction-free play.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="contact-box">
+      <h2 style="margin-bottom: 12px;">Support & Contact</h2>
+      <p style="color: var(--muted); margin-bottom: 16px;">
+        Have feedback, questions, or need help with our games? Reach out to our team directly.
+      </p>
+      <p>
+        Email: <a href="mailto:arnexusstudios.support@email.com">arnexusstudios.support@email.com</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 AR Nexus Studios. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
