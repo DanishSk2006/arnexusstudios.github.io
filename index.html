@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AR Nexus Studios | Dots & Boxes: 2 Player & AI</title>
+  <title>AR Nexus Studios | Mobile Games & Apps</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-hover: #1a2642;
       --accent: #f97316;
       --accent-hover: #ea580c;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
+      --border: #253352;
+      --tag-bg: rgba(249, 115, 22, 0.14);
     }
 
     * {
@@ -22,40 +24,59 @@
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
 
+    /* Header */
     header {
-      padding: 20px 8%;
+      padding: 18px 8%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(11, 17, 32, 0.92);
       position: sticky;
       top: 0;
-      backdrop-filter: blur(8px);
+      z-index: 100;
+      backdrop-filter: blur(10px);
     }
 
-    .logo {
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
       color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
     }
 
-    .logo span {
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 3px;
+      transform: rotate(45deg);
+    }
+
+    .brand span {
       color: var(--accent);
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 20px;
+      margin-left: 24px;
       font-size: 0.95rem;
+      font-weight: 500;
       transition: color 0.2s;
     }
 
@@ -63,6 +84,7 @@
       color: var(--text);
     }
 
+    /* Hero */
     .hero {
       padding: 80px 8% 60px;
       text-align: center;
@@ -72,37 +94,48 @@
 
     .badge {
       display: inline-block;
-      background: rgba(249, 115, 22, 0.15);
+      background: var(--tag-bg);
       color: var(--accent);
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
       margin-bottom: 20px;
       border: 1px solid rgba(249, 115, 22, 0.3);
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      line-height: 1.2;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.18;
       margin-bottom: 18px;
+      font-weight: 800;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.1rem;
-      margin-bottom: 32px;
+      font-size: 1.08rem;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     .btn-primary {
       display: inline-block;
       background: var(--accent);
       color: #fff;
-      padding: 14px 30px;
+      padding: 13px 28px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       transition: background 0.2s, transform 0.2s;
     }
 
@@ -111,72 +144,212 @@
       transform: translateY(-2px);
     }
 
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--text);
+      padding: 13px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 1px solid var(--border);
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--muted);
+    }
+
+    /* Portfolio Section */
     .section {
-      padding: 50px 8%;
-      max-width: 1100px;
+      padding: 60px 8%;
+      max-width: 1180px;
       margin: 0 auto;
     }
 
-    .section-title {
+    .section-header {
       text-align: center;
-      font-size: 1.8rem;
       margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
 
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
       color: #fff;
+      flex-shrink: 0;
+    }
+
+    .app-icon.blue { background: linear-gradient(135deg, #2563eb, #38bdf8); }
+    .app-icon.green { background: linear-gradient(135deg, #059669, #34d399); }
+    .app-icon.purple { background: linear-gradient(135deg, #7c3aed, #c084fc); }
+    .app-icon.red { background: linear-gradient(135deg, #dc2626, #fb7185); }
+
+    .card-meta h3 {
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+
+    .category-tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      margin-bottom: 20px;
     }
 
-    .contact-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 24px;
+    .card-btn {
+      display: inline-block;
       text-align: center;
-      margin-top: 20px;
-    }
-
-    .contact-box a {
+      background: rgba(249, 115, 22, 0.12);
       color: var(--accent);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      padding: 10px 16px;
+      border-radius: 10px;
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s;
     }
 
+    .card-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* About / Support */
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 28px;
+      text-align: center;
+    }
+
+    .support-card h2 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .support-card p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .support-email {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: var(--tag-bg);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    /* Footer */
     footer {
       text-align: center;
-      padding: 30px 8%;
+      padding: 28px 8%;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.9rem;
-      margin-top: 40px;
+      margin-top: 30px;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       nav {
         display: none;
       }
       .hero {
-        padding-top: 50px;
+        padding: 55px 6% 40px;
+      }
+      .section {
+        padding: 40px 6%;
       }
     }
   </style>
@@ -184,59 +357,154 @@
 <body>
 
   <header>
-    <div class="logo">AR Nexus <span>Studios</span></div>
+    <a href="#" class="brand">
+      <div class="brand-dot"></div>
+      AR Nexus <span>Studios</span>
+    </a>
     <nav>
-      <a href="#features">Features</a>
-      <a href="#contact">Support</a>
+      <a href="#apps">Games & Apps</a>
+      <a href="#support">Support</a>
     </nav>
   </header>
 
   <section class="hero">
-    <div class="badge">Available on Google Play</div>
-    <h1>Dots & Boxes: 2 Player & AI</h1>
-    <p>Connect the dots, complete the boxes, and outsmart your opponent. Play classic strategy with smart AI or challenge your friends locally anytime.</p>
-    <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.aistudio.dotsandboxes.game" target="_blank" rel="noopener">
-      Get it on Google Play
-    </a>
+    <div class="badge">Independent App & Game Studio</div>
+    <h1>Simple, Fun & Smart Mobile Experiences</h1>
+    <p>AR Nexus Studios builds intuitive games and practical utility apps designed for everyone—clean interfaces, smooth performance, and endless fun on Android.</p>
+    <div class="hero-actions">
+      <a href="#apps" class="btn-primary">Explore Our Apps</a>
+      <a href="#support" class="btn-secondary">Contact Support</a>
+    </div>
   </section>
 
-  <section id="features" class="section">
-    <h2 class="section-title">Game Features</h2>
+  <section id="apps" class="section">
+    <div class="section-header">
+      <h2>Our Games & Apps</h2>
+      <p>Available on the Google Play Store</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterApps('all', this)">All (5)</button>
+      <button class="filter-btn" onclick="filterApps('game', this)">Games (4)</button>
+      <button class="filter-btn" onclick="filterApps('utility', this)">Utilities (1)</button>
+    </div>
+
     <div class="grid">
-      <div class="card">
-        <h3>Smart AI Opponent</h3>
-        <p>Test your strategy against responsive AI designed to challenge beginners and experienced players alike.</p>
+      <!-- 1. Dots & Boxes -->
+      <div class="card" data-category="game">
+        <div>
+          <div class="card-top">
+            <div class="app-icon">DB</div>
+            <div class="card-meta">
+              <h3>Dots & Boxes: 2 Player & AI</h3>
+              <span class="category-tag">Board • Strategy</span>
+            </div>
+          </div>
+          <p>Connect the dots, complete boxes, and outsmart your opponent. Play classic strategy against smart AI or challenge friends locally with a fair coin toss.</p>
+        </div>
+        <a class="card-btn" href="https://play.google.com/store/apps/details?id=com.aistudio.dotsandboxes.game&pcampaignid=web_share" target="_blank" rel="noopener">
+          View on Google Play
+        </a>
       </div>
-      <div class="card">
-        <h3>2 Player Local Mode</h3>
-        <p>Play face-to-face with friends and family on a single device with smooth turn-based gameplay.</p>
+
+      <!-- 2. Arrow Fox -->
+      <div class="card" data-category="game">
+        <div>
+          <div class="card-top">
+            <div class="app-icon purple">AF</div>
+            <div class="card-meta">
+              <h3>Arrow Fox</h3>
+              <span class="category-tag">Puzzle • Logic</span>
+            </div>
+          </div>
+          <p>A clever directional arrow-maze puzzle game packed with progressive levels, intuitive controls, and satisfying brain-teasing challenges.</p>
+        </div>
+        <a class="card-btn" href="https://play.google.com/store/apps/details?id=com.arnexusstudios.arrowfox" target="_blank" rel="noopener">
+          View on Google Play
+        </a>
       </div>
-      <div class="card">
-        <h3>Fair Toss to Start</h3>
-        <p>Start every match fairly with a quick coin toss to decide who makes the first move.</p>
+
+      <!-- 3. XO Legends -->
+      <div class="card" data-category="game">
+        <div>
+          <div class="card-top">
+            <div class="app-icon red">XO</div>
+            <div class="card-meta">
+              <h3>XO Legends</h3>
+              <span class="category-tag">Board • Classic</span>
+            </div>
+          </div>
+          <p>Take Tic-Tac-Toe to the next level with Ultimate Tic-Tac-Toe strategy. Think ahead, control the boards, and win every match.</p>
+        </div>
+        <a class="card-btn" href="https://play.google.com/store/apps/details?id=com.aistudio.ultimatetictactoe.game" target="_blank" rel="noopener">
+          View on Google Play
+        </a>
       </div>
-      <div class="card">
-        <h3>Clean & Modern UI</h3>
-        <p>Enjoy a sleek dark interface with smooth animations, multiple grid options, and distraction-free play.</p>
+
+      <!-- 4. MathQuest -->
+      <div class="card" data-category="game">
+        <div>
+          <div class="card-top">
+            <div class="app-icon blue">MQ</div>
+            <div class="card-meta">
+              <h3>MathQuest</h3>
+              <span class="category-tag">Educational • Adventure</span>
+            </div>
+          </div>
+          <p>A fun, gamified math adventure that makes practicing numbers, logic, and quick calculations engaging and rewarding.</p>
+        </div>
+        <a class="card-btn" href="https://play.google.com/store/apps/details?id=com.arnexusstudios.mathquest&pcampaignid=web_share" target="_blank" rel="noopener">
+          View on Google Play
+        </a>
+      </div>
+
+      <!-- 5. Smart Health QR Code Generator -->
+      <div class="card" data-category="utility">
+        <div>
+          <div class="card-top">
+            <div class="app-icon green">SH</div>
+            <div class="card-meta">
+              <h3>Smart Health QR Code Generator</h3>
+              <span class="category-tag">Utility • Health</span>
+            </div>
+          </div>
+          <p>An offline-friendly medical QR companion app that lets you generate and share essential health details quickly whenever needed.</p>
+        </div>
+        <a class="card-btn" href="https://play.google.com/store/apps/details?id=com.aistudio.smarthealthqr.xptlq&pcampaignid=web_share" target="_blank" rel="noopener">
+          View on Google Play
+        </a>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="section">
-    <div class="contact-box">
-      <h2 style="margin-bottom: 12px;">Support & Contact</h2>
-      <p style="color: var(--muted); margin-bottom: 16px;">
-        Have feedback, questions, or need help with our games? Reach out to our team directly.
-      </p>
-      <p>
-        Email: <a href="mailto:arnexusstudios.support@email.com">arnexusstudios.support@email.com</a>
-      </p>
+  <section id="support" class="section">
+    <div class="support-card">
+      <h2>Support & Feedback</h2>
+      <p>Have questions, bug reports, or business inquiries about any AR Nexus Studios game or app? Reach out to us directly.</p>
+      <a class="support-email" href="mailto:arnexusstudios.support@email.com">
+        arnexusstudios.support@email.com
+      </a>
     </div>
   </section>
 
   <footer>
     <p>&copy; 2026 AR Nexus Studios. All rights reserved.</p>
   </footer>
+
+  <script>
+    function filterApps(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
 
 </body>
 </html>
